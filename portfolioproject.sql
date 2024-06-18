@@ -2,57 +2,57 @@
 
 
 --whats the death percentage if u got the flue in usa
---select location,date,total_cases,total_deaths,(total_deaths/total_cases)*100 as death_persentage
---from CovidDeaths
---where location like '%state%'
---order by 1,2
+select location,date,total_cases,total_deaths,(total_deaths/total_cases)*100 as death_persentage
+from CovidDeaths
+where location like '%state%'
+order by 1,2
 
 
 ----shows what percentage of population got covid in usa
 
---select location,date,population,total_cases,(total_cases/population)*100 as infected_persentage
---from CovidDeaths
---where location like '%state%'
---order by infected_persentage
+select location,date,population,total_cases,(total_cases/population)*100 as infected_persentage
+from CovidDeaths
+where location like '%state%'
+order by infected_persentage
 
 ----shows highest infected rates based on pouplation 
 
---select location,population,max(total_cases) as highInfactionCount,max((total_cases/population))*100 as HighstinfectedpPersentage
---from CovidDeaths
-----where location like '%state%'
---group by location,population
---order by HighstinfectedpPersentage desc
+select location,population,max(total_cases) as highInfactionCount,max((total_cases/population))*100 as HighstinfectedpPersentage
+from CovidDeaths
+where location like '%state%'
+group by location,population
+order by HighstinfectedpPersentage desc
 
----- shows the countres with highest death rate beased on their population
+--shows the countres with highest death rate beased on their population
 
 
---select location,max(total_deaths) as highdeathCount
---from CovidDeaths
-----where location like '%state%'
---WHERE continent is not null
---group by location
---order by highdeathCount desc
+select location,max(total_deaths) as highdeathCount
+from CovidDeaths
+where location like '%state%'
+WHERE continent is not null
+group by location
+order by highdeathCount desc
 
 
 ----breake things down with continent
 
 
---select continent,max(cast(total_deaths as int)) as highdeathCount
---from CovidDeaths
-----where location like '%state%'
---WHERE continent is not null
---group by continent
---order by highdeathCount desc
+select continent,max(cast(total_deaths as int)) as highdeathCount
+from CovidDeaths
+where location like '%state%'
+WHERE continent is not null
+group by continent
+order by highdeathCount desc
 
 
 ---- global numbers
 
---Select date, SUM(new_cases), SUM(convert(int,new_deaths))-- as total_deaths, SUM(cast(new_deaths as nvarchar))/SUM(New_Cases)*100 as DeathPercentage
---From CovidDeaths
-----Where location like '%states%'
-----where continent is not null 
---Group By date
---order by 1,2
+Select date, SUM(new_cases), SUM(convert(int,new_deaths))-- as total_deaths, SUM(cast(new_deaths as nvarchar))/SUM(New_Cases)*100 as DeathPercentage
+From CovidDeaths
+Where location like '%states%'
+where continent is not null 
+Group By date
+order by 1,2
 
 
 -- people infected vs people vaccinated
